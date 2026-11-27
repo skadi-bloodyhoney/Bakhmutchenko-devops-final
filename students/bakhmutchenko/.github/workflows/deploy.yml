@@ -82,11 +82,17 @@ jobs:
     defaults:
       run:
         working-directory: ${{ env.APP_DIR }}/infra
-    env:
-      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
     steps:
       - uses: actions/checkout@v7
+
+      # Облікові дані AWS із секретів (зайві пробіли й переноси рядків прибираються)
+      - name: Configure AWS credentials
+        env:
+          KEY_ID_RAW: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          SECRET_RAW: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        run: |
+          echo "AWS_ACCESS_KEY_ID=$(printf '%s' "$KEY_ID_RAW" | tr -d '[:space:]')" >> $GITHUB_ENV
+          echo "AWS_SECRET_ACCESS_KEY=$(printf '%s' "$SECRET_RAW" | tr -d '[:space:]')" >> $GITHUB_ENV
 
       - uses: hashicorp/setup-terraform@v4
         with:

@@ -1,0 +1,24 @@
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Змінні середовища й секрети
+.env
+.env.*
+*.pem
+*.key
+*.b64.txt
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+
+# Редактори й ОС
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

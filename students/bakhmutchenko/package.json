@@ -1,0 +1,17 @@
+{
+  "name": "quote-of-the-day",
+  "version": "1.0.0",
+  "description": "Порада дня: невеликий веб-застосунок і REST API на Node.js + Express",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Порада дня</title>
+  <style>
+    body { font-family: Georgia, serif; background: #1d2b3a; color: #f3efe6; margin: 0;
+           min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    main { max-width: 640px; padding: 2rem; text-align: center; }
+    blockquote { font-size: 1.8rem; line-height: 1.4; margin: 0 0 1rem; }
+    .author { color: #e0b15a; margin-bottom: 2rem; }
+    button { background: #e0b15a; color: #1d2b3a; border: 0; padding: .7rem 1.4rem;
+             font-size: 1rem; border-radius: 6px; cursor: pointer; }
+    form { margin-top: 2.5rem; display: flex; flex-direction: column; gap: .5rem; }
+    input { padding: .6rem; border-radius: 6px; border: 1px solid #556; background: #26374a; color: inherit; }
+    .msg { min-height: 1.2rem; color: #9fd4a8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Порада дня</h1>
+    <blockquote id="text">Завантаження…</blockquote>
+    <div class="author" id="author"></div>
+    <button id="next">Інша порада</button>
+
+    <form id="add">
+      <input id="newText" placeholder="Ваша порада" maxlength="280" required>
+      <input id="newAuthor" placeholder="Автор (необов'язково)">
+      <button type="submit">Додати</button>
+      <div class="msg" id="msg"></div>
+    </form>
+  </main>
+
+  <script>
+    async function loadQuote() {
+      const res = await fetch('/api/quotes/random');
+      const q = await res.json();
+      document.getElementById('text').textContent = q.text;
+      document.getElementById('author').textContent = '— ' + q.author;
+    }
+
+    document.getElementById('next').addEventListener('click', loadQuote);
+
+    document.getElementById('add').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/quotes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          text: document.getElementById('newText').value,
+          author: document.getElementById('newAuthor').value,
+        }),
+      });
+      const data = await res.json();
+      document.getElementById('msg').textContent = res.ok ? 'Пораду додано!' : data.error;
+      if (res.ok) e.target.reset();
+    });
+
+    loadQuote();
+  </script>
+</body>
+</html>
